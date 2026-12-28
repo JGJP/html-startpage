@@ -8,7 +8,8 @@
     "build": "web-ext build -s src -a dist --overwrite-dest",
     "vendor": "cp node_modules/js-yaml/dist/js-yaml.mjs src/vendor/js-yaml.mjs && cp node_modules/js-yaml/LICENSE src/vendor/js-yaml.LICENSE",
     "sign": "web-ext sign -s src -a dist --channel unlisted",
-    "default-favicons": "node scripts/default-favicons.mjs"
+    "default-favicons": "node scripts/default-favicons.mjs",
+    "publish": "web-ext sign -s src -a dist --channel listed --amo-metadata amo-metadata.json"
   },
   "devDependencies": {
     "js-yaml": "^5.6.1",
