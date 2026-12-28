@@ -6,7 +6,8 @@
     "start": "web-ext run -s src",
     "lint": "web-ext lint -s src",
     "build": "web-ext build -s src -a dist --overwrite-dest",
-    "vendor": "cp node_modules/js-yaml/dist/js-yaml.mjs src/vendor/js-yaml.mjs && cp node_modules/js-yaml/LICENSE src/vendor/js-yaml.LICENSE"
+    "vendor": "cp node_modules/js-yaml/dist/js-yaml.mjs src/vendor/js-yaml.mjs && cp node_modules/js-yaml/LICENSE src/vendor/js-yaml.LICENSE",
+    "sign": "web-ext sign -s src -a dist --channel unlisted"
   },
   "devDependencies": {
     "js-yaml": "^5.6.1",
