@@ -20,7 +20,13 @@ export async function defaultConfig() {
 
 export async function loadFavicons() {
   const { favicons } = await browser.storage.local.get("favicons");
-  return favicons ?? {};
+  return favicons ?? defaultFavicons();
+}
+
+// Icons for the links in default.yaml, baked by scripts/default-favicons.mjs.
+async function defaultFavicons() {
+  const res = await fetch(browser.runtime.getURL("default-favicons.json"));
+  return res.json();
 }
 
 export async function saveConfig(cfg) {

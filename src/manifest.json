@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "html-startpage",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A minimal, fast, keyboard-driven startpage: a black column of links with favicons, workspaces and a world clock, configured in YAML or a form editor.",
   "icons": {
     "48": "icons/icon.svg",

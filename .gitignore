@@ -14,3 +14,4 @@ dist/
 .zig-cache/
 zig-out/
 startpage.html
+src/.amo-upload-uuid

@@ -2,15 +2,14 @@ lang: en
 background: true
 
 clocks:
-  - tz: America/Chicago
-    label: Austin
-    work: 9-17
+  - tz: America/Los_Angeles
+    label: Los Angeles
+  - tz: America/New_York
+    label: New York
+  - tz: Europe/London
+    label: London
   - tz: Asia/Tokyo
     label: Tokyo
-    work: 10-19
-  - tz: Europe/Zagreb
-    label: Zagreb
-    work: 9-17
 
 workspaces:
   - title: work

@@ -120,6 +120,7 @@ nr lint      # web-ext lint
 nr build     # package to dist/ for AMO
 nr sign      # sign an unlisted .xpi (needs WEB_EXT_API_KEY / WEB_EXT_API_SECRET)
 nr vendor    # refresh src/vendor/js-yaml.mjs from node_modules
+nr default-favicons  # re-bake icons for src/default.yaml links
 ```
 
 ```
