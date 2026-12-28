@@ -139,5 +139,5 @@ src/
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE). Vendored js-yaml is MIT
+MITNC-1.0 — see [`LICENSE`](LICENSE). Vendored js-yaml is MIT
 ([`src/vendor/js-yaml.LICENSE`](src/vendor/js-yaml.LICENSE)).
