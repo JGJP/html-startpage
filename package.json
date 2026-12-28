@@ -1,0 +1,15 @@
+{
+  "name": "html-startpage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "web-ext run -s src",
+    "lint": "web-ext lint -s src",
+    "build": "web-ext build -s src -a dist --overwrite-dest",
+    "vendor": "cp node_modules/js-yaml/dist/js-yaml.mjs src/vendor/js-yaml.mjs && cp node_modules/js-yaml/LICENSE src/vendor/js-yaml.LICENSE"
+  },
+  "devDependencies": {
+    "js-yaml": "^5.6.1",
+    "web-ext": "^10.10.0"
+  }
+}

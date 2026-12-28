@@ -1,247 +1,143 @@
 # startpage
 
-A tiny generator that turns one or more YAML files into a **single HTML startpage**:
-a minimal, scrollable **black column of links** over an **auto-rotating photo
-background** (Bonjourr-style). Each YAML file is a **workspace** — its own page of
-links — and the **left/right arrow keys** switch between them. Each link shows its
-site's favicon — preferring the dark-mode variant so icons read well on black —
-fetched at build time and baked inline. Point your browser's home / new-tab page at
-the generated file.
+A Firefox extension that replaces the **new tab** and **home page** with a minimal,
+scrollable **black column of links** over a photo background (Bonjourr-style). Links
+are grouped into **workspaces** — the **left/right arrow keys** switch between them —
+each link shows its site's favicon (preferring the dark-mode variant), and an
+optional **world clock** strip sits at the foot of the page.
 
-Written in Zig (0.16), rendered in [Berkeley Mono](https://berkeleygraphics.com/typefaces/berkeley-mono/)
+Rendered in [Berkeley Mono](https://berkeleygraphics.com/typefaces/berkeley-mono/)
 when installed (falling back to the system monospace stack).
 
 ```
-        ░░ rotating photo background ░░
+        ░░ photo background ░░
         ┌───────────────────┐
         │ home              │
-        │                   │
+        │ ● ○               │   ← workspaces (← →)
         │ REPOS             │
-        │  github           │   ← favicons baked inline
-        │  gitlab           │     (dark-mode variant on black)
+        │  github           │   ← favicons cached inline
+        │  gitlab           │
         │                   │
         │ MEDIA             │
         │  youtube          │
         └───────────────────┘
-         single scrollable column, on black
 ```
 
-## Build
+## Speed
 
-Requires **Zig 0.16.0**.
+The page is rendered once, when you save in the editor, and the resulting markup
+is cached in the extension's `localStorage`. The new tab reads it synchronously
+from a script at the top of `<body>` and injects it before first paint, so it
+shows as fast as a static HTML file (a few ms of work, no async storage reads).
+The cache is rebuilt automatically after an extension update or if browser data
+is cleared.
 
-```sh
-zig build                 # builds ./zig-out/bin/startpage
-zig build run -- config.yaml -o startpage.html
-zig build example         # renders config/ (else examples/workspaces/) to zig-out/startpage.html
-zig build test            # run unit tests, then build & open startpage.html in your browser
-```
+## Editing
 
-## Usage
+Open the editor from **about:addons → startpage → Preferences**, or the faint
+`edit` link in the top-left corner of the new tab. It has two views of the same
+config:
 
-```sh
-startpage [options] [<config.yaml | dir> ...]
-```
+- **form** — settings, world clocks (time-zone picker, label, working hours) and
+  workspaces → groups → links, with add / remove / reorder.
+- **yaml** — the whole config as one YAML document.
 
-Each file is a **workspace** (a switchable page); a directory argument is expanded
-to the sorted `*.yaml`/`*.yml` files it contains, so dropping a new file into it
-adds a workspace. See [Workspaces](#workspaces).
-
-**With no path given**, it reads `config/` (your real workspaces), falling back to
-`examples/workspaces/` when `config/` has no `.yaml` files — so plain `startpage`
-(or `zig build run`) just works.
-
-| Option | Description |
-| --- | --- |
-| `-o, --output <file>` | Write HTML to `<file>` (default `startpage.html`). Use `-` for stdout. |
-| `--no-favicons` | Don't fetch/bake favicons. |
-| `--no-background` | Don't add the rotating background (plain black page, no external requests). |
-| `--no-cache-icons` | Don't write resolved favicons back into the source YAML (see [Favicons](#favicons)). |
-| `-h, --help` | Show help. |
-
-For a fast, fully-offline build, combine both: `startpage config.yaml --no-favicons --no-background`.
-
-Examples:
-
-```sh
-startpage config.yaml                     # one workspace -> startpage.html
-startpage config.yaml -o ~/home.html      # custom output path
-startpage workspaces/ -o -                # every *.yaml in a dir, print to stdout
-startpage work.yaml personal.yaml         # two workspaces, arrow keys switch
-```
+**import…** loads YAML files: a combined file like the one **export** produces,
+or several per-workspace files (each file becomes a workspace, in file-name
+order). Imported config replaces the current one in the editor; nothing is
+stored until you **save** (⌘/Ctrl+S).
 
 ## Config format
 
-Each file (workspace) may define an optional `title`, an optional `lang` (default
-`en`), an optional `clocks` list (a world-clock strip; see below), and a list of
-`groups`. Every group has a `title` and a list of `links`;
-each link has a `name`, a `url` (`uri` is accepted as an alias), and an optional
-`icon`.
-The `icon` is either an **image reference** (URL, `data:` URI, or path) used
-directly as the favicon, or a short **glyph**. Setting `icon` overrides and skips
-favicon fetching for that link.
-
 ```yaml
-title: home
 lang: en
+background: true          # photo background, loaded from Unsplash
 
-groups:
-  - title: dev
-    links:
-      - name: github
-        url: https://github.com
-      - name: youtube
-        uri: https://youtube.com   # `uri` works too
-      - name: custom
-        url: https://example.com
-        icon: https://example.com/icon.svg   # image used as-is (no fetch)
-      - name: notes
-        url: https://notes.example
-        icon: "✎"                  # a glyph also works
-```
-
-See [`examples/workspaces/`](examples/workspaces/) for a fuller two-workspace
-example.
-
-### World clock
-
-A `clocks` list adds a [worldtimebuddy](https://worldtimebuddy.com)-style strip at
-the foot of the page: one row per city showing its current time and a 24-hour
-timeline centered on the current hour, whose columns line up to the same instant
-across rows, so you can read off what time it is everywhere at a glance (hours
-outside each city's working hours are dimmed, day changes are marked). Rows are
-ordered by UTC offset
-(easternmost first). Each clock needs a `tz` (an IANA time-zone name; `timezone`
-is accepted as an alias) and takes an optional `label` (defaulting to the zone
-name) and optional `work` hours as an inclusive 24-hour `START-END` range
-(default `9-17`, so `9-22` lights up hours 9 through 22): when a city's
-**current** time is outside its working hours, its row turns red.
-Like `lang`, the strip is taken from the first file that defines one; it is shared
-across all workspaces. All time math runs client-side, so zones track DST.
-
-```yaml
 clocks:
-  - tz: America/Chicago
-    label: Austin
-    work: 9-17
+  - tz: America/Chicago   # IANA zone (`timezone` also accepted)
+    label: Austin         # defaults to the zone name
+    work: 9-17            # inclusive working hours, default 9-17
   - tz: Asia/Tokyo
     label: Tokyo
     work: 10-19
-  - tz: Europe/Zagreb
-    label: Zagreb
-    work: 9-17
+
+workspaces:
+  - title: work
+    groups:
+      - title: dev
+        links:
+          - name: github
+            url: https://github.com
+          - name: youtube
+            uri: https://youtube.com           # `uri` works too
+          - name: custom
+            url: https://example.com
+            icon: https://example.com/icon.svg # image used as-is
+          - name: notes
+            url: https://notes.example
+            icon: "✎"                          # or a glyph
 ```
 
-Click any hour to mark it, or click and drag across a span to mark several at
-once (dragging from a marked hour erases the span instead); marks recur daily — a
-marked hour stays highlighted every day and loops around as the window slides —
-and persist in `localStorage`.
+A per-workspace file has `title` and `groups` at the top level (plus optional
+`lang`/`clocks`); its title defaults to the file name minus any `NN-` ordering
+prefix. Settings are taken from the first imported file that sets them.
+[`src/default.yaml`](src/default.yaml) is the config used on first install.
 
-> **Block style only.** Use indented block syntax (as above). The vendored
-> parser does not support YAML flow style (`links: [{name: x, url: y}]`), and
-> each file must contain a single YAML document (no `---` separators).
+## Using the page
+
+- **← / →** switch workspace.
+- Start typing to compose a query: **Enter** searches Google, **Tab** turns it
+  into a link filter (falling through to other workspaces if nothing matches
+  here), where **↑ / ↓** move, **Enter** opens, **Esc** clears.
+- In the world clock, rows are ordered by UTC offset and columns line up to the
+  same instant; hours outside a city's working hours are dimmed and its row turns
+  red when it's currently off the clock. Click or drag across hours to mark them
+  (marks recur daily and persist).
+
+Firefox focuses the address bar on a new tab, so click the page (or press
+**F6**) before typing; the home page doesn't have this issue.
 
 ## Favicons
 
-By default each link's favicon is fetched once per host at generation time and
-embedded inline as a `data:` URI, deduplicated so many links to the same site
-cost a single copy. To read well on the black column, each host is resolved by:
+**fetch favicons** in the editor asks for permission to contact the sites you
+link to (optional, requested on first use), then resolves one icon per origin:
 
-1. fetching the homepage and picking the best declared `<link rel="icon">`
-   (preferring SVG and `media="(prefers-color-scheme: dark)"` icons),
-2. trying that icon's `-dark` sibling (e.g. `favicon.svg` → `favicon-dark.svg`,
-   which is how GitHub serves its white logo),
-3. falling back to `<host>/favicon.ico`.
+1. the best `<link rel="icon">` on the homepage (SVG / `media="(prefers-color-scheme: dark)"` first),
+2. that icon's `-dark` sibling (e.g. `favicon-dark.svg`, how GitHub serves its white logo),
+3. `/favicon.ico`.
 
-No third-party favicon services are used — only the sites you link to are
-contacted. A link with an explicit `icon:` is never fetched (its icon is used
-directly). Links whose site has no usable favicon and non-`http(s)` URLs are left
-without an image (the slot stays aligned). Pass `--no-favicons` to skip fetching
-entirely.
+Icons are stored inline as `data:` URIs, so the new tab never fetches them. Once
+permission is granted, icons for newly added sites are fetched after each save;
+**refetch all** refreshes every one. No third-party favicon services are used,
+and a link with an explicit `icon` is never fetched.
 
-### Icon caching
-
-After a build, each resolved favicon is written back into the source YAML as an
-`icon: "data:..."` on the link that lacked one (existing lines and comments are
-left untouched). Because an explicit `icon:` is used directly and never fetched,
-the next build reuses the baked icon instead of hitting the network again — so a
-first build populates the cache and subsequent builds are offline for those
-links. Only links with a *found* favicon are cached; links whose site had no
-usable icon stay uncached and are retried next time. Pass `--no-cache-icons` to
-leave the YAML untouched.
-
-## Background
-
-By default the page shows an auto-rotating photo background (a curated set of
-Unsplash photos, Bonjourr-style), crossfading every 30s starting from a random
-one. This is the one thing the generated file loads at view time — the photos are
-referenced by URL (not baked), so the background needs network access to display
-and uses a small amount of JavaScript to rotate. Pass `--no-background` for a
-plain black page that makes no external requests. The photo set is defined in
-`src/render.zig` (`backgrounds`).
-
-All text (titles, names, URLs, icons) is HTML-escaped, so arbitrary content is
-safe to include.
-
-## Workspaces
-
-Each input **file is a workspace**: its own page of links. On the page the
-**right arrow** switches to the next workspace and the **left arrow** to the
-previous (wrapping around); small dots under the title show how many there are and
-which is active. Only the active workspace is shown, and the type-to-filter search
-applies to it alone. With scripting disabled, the first workspace is shown.
-
-Workspaces come from the files you pass, **in order**. A **directory** argument is
-expanded to the `*.yaml`/`*.yml` files it contains, sorted by name — so keeping a
-`workspaces/` directory and dropping a new file into it adds a workspace with no
-other change. To control ordering, prefix file names with a number
-(`00-work.yaml`, `10-personal.yaml`); the leading `NN-`/`NN_` is stripped from the
-name used as a fallback title.
-
-A workspace's title is its `title:` field, or — if absent — its file name (minus
-the extension and any order prefix). The document `lang` is taken from the first
-file that sets it; the browser tab title is the first workspace's title.
-
-Keep your own workspaces in the git-ignored `config/` directory (the committed
-`examples/` are only generic demos). Because `config/` is the default input, you
-can generate from it with no path at all:
+## Development
 
 ```sh
-startpage -o ~/startpage.html          # reads config/ (or examples/ if empty)
-startpage config/ -o ~/startpage.html  # the same, explicit
+ni           # install web-ext + js-yaml
+nr start     # run Firefox with the extension loaded (web-ext run)
+nr lint      # web-ext lint
+nr build     # package to dist/ for AMO
+nr vendor    # refresh src/vendor/js-yaml.mjs from node_modules
 ```
 
-## Project layout
-
 ```
-build.zig            build script (vendored yaml module + run/example/test steps)
-build.zig.zon        package manifest
 src/
-  main.zig           CLI: argument parsing, directory expansion, orchestration
-  config.zig         YAML schema + per-file workspace loading
-  favicon.zig        fetches + bakes site favicons as inline data: URIs
-  render.zig         HTML/CSS generation, workspace switching, escaping
-examples/
-  workspaces/        sample workspaces (one file each, arrow keys switch)
-config/              your real workspaces (git-ignored; not committed)
-vendor/zig-yaml/     vendored YAML parser (see vendor/zig-yaml/VENDOR.md)
+  manifest.json   MV3 manifest (new tab + home page overrides)
+  newtab.html     the page shell
+  boot.js         synchronous cache injection
+  fallback.js     renders from storage on a cache miss
+  page.js         keyboard navigation, background, world clock
+  page.css        page styles
+  editor.*        form / YAML editor (options page)
+  config.js       YAML parsing, validation, serialization
+  render.js       config → page markup
+  favicon.js      favicon resolution
+  store.js        storage.local + localStorage cache
+  vendor/         js-yaml (unmodified, MIT)
 ```
-
-## Notes
-
-- **Dependencies:** the [zig-yaml](https://github.com/kubkon/zig-yaml) parser is
-  vendored under `vendor/zig-yaml/` rather than fetched via the package manager,
-  because its upstream `build.zig` does not currently compile on Zig 0.16. See
-  [`vendor/zig-yaml/VENDOR.md`](vendor/zig-yaml/VENDOR.md) for details and how to
-  switch back once upstream is fixed.
-- The output is a single file with inline CSS and inline favicons. With
-  `--no-background` it has no scripts and makes no external requests (fully
-  offline); otherwise it loads rotating background photos from Unsplash at view
-  time.
-- Favicon fetching happens at generation time only. For a fast, fully-offline
-  build and file, use `--no-favicons --no-background`.
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE). Vendored zig-yaml is MIT
-([`vendor/zig-yaml/LICENSE`](vendor/zig-yaml/LICENSE)).
+MIT — see [`LICENSE`](LICENSE). Vendored js-yaml is MIT
+([`src/vendor/js-yaml.LICENSE`](src/vendor/js-yaml.LICENSE)).

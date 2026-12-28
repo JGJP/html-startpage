@@ -1,0 +1,62 @@
+lang: en
+background: true
+
+clocks:
+  - tz: America/Chicago
+    label: Austin
+    work: 9-17
+  - tz: Asia/Tokyo
+    label: Tokyo
+    work: 10-19
+  - tz: Europe/Zagreb
+    label: Zagreb
+    work: 9-17
+
+workspaces:
+  - title: work
+    groups:
+      - title: repos
+        links:
+          - name: github
+            url: https://github.com
+          - name: gitlab
+            url: https://gitlab.com
+          - name: pull requests
+            url: https://github.com/pulls
+      - title: ci and infra
+        links:
+          - name: actions
+            url: https://github.com/issues
+          - name: dockerhub
+            url: https://hub.docker.com
+          - name: status
+            url: https://www.githubstatus.com
+      - title: docs
+        links:
+          - name: mdn
+            url: https://developer.mozilla.org
+          - name: caniuse
+            url: https://caniuse.com
+
+  - title: personal
+    groups:
+      - title: daily
+        links:
+          - name: gmail
+            url: https://mail.google.com/
+          - name: calendar
+            url: https://calendar.google.com/
+          - name: maps
+            url: https://maps.google.com/
+      - title: media
+        links:
+          - name: youtube
+            url: https://youtube.com
+          - name: spotify
+            url: https://open.spotify.com
+      - title: social
+        links:
+          - name: reddit
+            url: https://reddit.com
+          - name: hacker news
+            url: https://news.ycombinator.com

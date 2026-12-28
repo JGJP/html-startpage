@@ -1,9 +1,7 @@
-.zig-cache/
-zig-out/
+node_modules/
+dist/
 .playwright-mcp/
 *.png
-*.html
-!examples/*.html
 
 # your real (private) workspace configs — never committed
 /config/
@@ -11,3 +9,8 @@ zig-out/
 # local Claude Code config/skills — not committed
 /.claude/
 .backup/
+
+# leftovers from the old Zig generator
+.zig-cache/
+zig-out/
+startpage.html

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>startpage · editor</title>
+<link rel="icon" href="icons/icon.svg">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<header class="bar">
+  <h1>startpage</h1>
+  <nav class="tabs">
+    <button type="button" data-view="form" class="on">form</button>
+    <button type="button" data-view="yaml">yaml</button>
+  </nav>
+  <div class="actions">
+    <button type="button" id="import" title="Load one combined file, or several per-workspace files (replaces the current config until you save)">import…</button>
+    <button type="button" id="export">export</button>
+    <button type="button" id="favicons" title="Save, then fetch favicons for links that don't have one yet">fetch favicons</button>
+    <button type="button" id="refetch" title="Save, then refetch every favicon">refetch all</button>
+    <button type="button" id="save" class="primary">save</button>
+  </div>
+  <input type="file" id="file" accept=".yaml,.yml,text/yaml" multiple hidden>
+</header>
+<p id="status" class="status" role="status"></p>
+<main>
+  <section id="form"></section>
+  <section id="yaml" hidden>
+    <textarea id="yamltext" spellcheck="false" aria-label="config as YAML"></textarea>
+  </section>
+</main>
+<datalist id="tzs"></datalist>
+<script type="module" src="editor.js"></script>
+</body>
+</html>

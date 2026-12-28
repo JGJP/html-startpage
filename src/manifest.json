@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "html-startpage",
+  "version": "1.0.0",
+  "description": "A minimal, fast, keyboard-driven startpage: a black column of links with favicons, workspaces and a world clock, configured in YAML or a form editor.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "chrome_settings_overrides": {
+    "homepage": "newtab.html"
+  },
+  "options_ui": {
+    "page": "editor.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage"],
+  "optional_host_permissions": ["<all_urls>"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "html-startpage@jgjp",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}
