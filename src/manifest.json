@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "fast startpage",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "A fast, minimal, keyboard-driven startpage: your own configurable links with favicons, workspaces and a world clock, edited in a form or as YAML.",
   "icons": {
     "48": "icons/icon.svg",
