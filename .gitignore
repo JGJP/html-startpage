@@ -2,6 +2,7 @@ node_modules/
 dist/
 .playwright-mcp/
 *.png
+!docs/*.png
 
 # your real (private) workspace configs — never committed
 /config/

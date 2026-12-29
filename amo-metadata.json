@@ -3,10 +3,10 @@
     "tabs"
   ],
   "summary": {
-    "en-US": "A minimal, fast, keyboard-driven startpage: a black column of links with favicons, workspaces and a world clock, configured in YAML or a form editor."
+    "en-US": "A fast, minimal, keyboard-driven startpage: your own configurable links with favicons, workspaces and a world clock, edited in a form or as YAML."
   },
   "description": {
-    "en-US": "Replaces the new tab and home page with a scrollable black column of links over a photo background.\n\n• Workspaces: separate pages of links, switch with ← →\n• Type to search, Tab to filter links, Enter to open\n• Favicons cached inline (dark-mode variants preferred), fetched only from the sites you link to\n• World clock with working hours, timeline marks and DST-aware time zones\n• Edit everything in a form or as YAML; import/export YAML files\n• Rendered ahead of time and cached, so the page appears as fast as a static HTML file"
+    "en-US": "Replaces the new tab and home page with a column of your own links over a photo background. Every link, group, workspace and clock is configurable from the settings page.\n\n• Configurable links, grouped into sections, with optional custom icons or glyphs\n• Workspaces: separate pages of links, switch with ← →\n• Type to search, Tab to filter links, Enter to open\n• Favicons cached inline (dark-mode variants preferred), fetched only from the sites you link to\n• World clock with configurable cities, working hours and DST-aware time zones\n• Edit everything in a form or as YAML; import/export YAML files\n• Rendered ahead of time and cached, so the page appears as fast as a static HTML file"
   },
   "homepage": {
     "en-US": "https://github.com/JGJP/html-startpage"

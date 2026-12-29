@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "fast startpage",
   "version": "1.0.2",
-  "description": "A minimal, fast, keyboard-driven startpage: a black column of links with favicons, workspaces and a world clock, configured in YAML or a form editor.",
+  "description": "A fast, minimal, keyboard-driven startpage: your own configurable links with favicons, workspaces and a world clock, edited in a form or as YAML.",
   "icons": {
     "48": "icons/icon.svg",
     "96": "icons/icon.svg"
@@ -17,14 +17,20 @@
     "page": "editor.html",
     "open_in_tab": true
   },
-  "permissions": ["storage"],
-  "optional_host_permissions": ["<all_urls>"],
+  "permissions": [
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "html-startpage@jgjp",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": [
+          "none"
+        ]
       }
     }
   }

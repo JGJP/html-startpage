@@ -1,7 +1,7 @@
 # fast startpage
 
 A Firefox extension that replaces the **new tab** and **home page** with a minimal,
-scrollable **black column of links** over a photo background (Bonjourr-style). Links
+scrollable **column of your own links** over a photo background (Bonjourr-style). Links
 are grouped into **workspaces** — the **left/right arrow keys** switch between them —
 each link shows its site's favicon (preferring the dark-mode variant), and an
 optional **world clock** strip sits at the foot of the page.
@@ -9,19 +9,9 @@ optional **world clock** strip sits at the foot of the page.
 Rendered in [Berkeley Mono](https://berkeleygraphics.com/typefaces/berkeley-mono/)
 when installed (falling back to the system monospace stack).
 
-```
-        ░░ photo background ░░
-        ┌───────────────────┐
-        │ home              │
-        │ ● ○               │   ← workspaces (← →)
-        │ REPOS             │
-        │  github           │   ← favicons cached inline
-        │  gitlab           │
-        │                   │
-        │ MEDIA             │
-        │  youtube          │
-        └───────────────────┘
-```
+![new tab](docs/newtab.png)
+
+![editor](docs/editor.png)
 
 ## Speed
 
